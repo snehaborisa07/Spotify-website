@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Spotify — Animated Info Site</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --spotify-green:#1DB954;
+      --spotify-dark:#121212;
+      --bg1:#0a1224;
+      --bg2:#071226;
+      --card:#10182a;
+      --muted:#9aa7b2;
+      --glass: rgba(255,255,255,0.06);
+      color-scheme: dark;
+    }
+    *{box-sizing:border-box;transition:all 0.3s ease;}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;color:#e6eef2;background:linear-gradient(135deg,var(--bg1) 0%,var(--bg2) 100%);overflow-x:hidden;}
+    body.fade-in{animation:fadeIn 1s ease forwards;opacity:0;}
+    @keyframes fadeIn{to{opacity:1;}}
+
+    .container{max-width:1000px;margin:36px auto;padding:24px}
+    header{display:flex;align-items:center;gap:16px;animation:slideDown 0.8s ease both;}
+    @keyframes slideDown{from{transform:translateY(-40px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+
+    .logo{width:56px;height:56px;background:var(--spotify-green);border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:700;color:#072023;box-shadow:0 0 12px rgba(29,185,84,0.6);}
+    h1{margin:0;font-size:24px;background:linear-gradient(to right,#1DB954,#1ed760);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+    p.lead{margin:6px 0 0;color:var(--muted)}
+
+    .card{background:var(--card);padding:18px;border-radius:14px;box-shadow:0 6px 20px rgba(3,7,18,0.6);backdrop-filter:blur(6px);}
+    .card:hover{transform:translateY(-6px);box-shadow:0 10px 25px rgba(29,185,84,0.2);}
+
+    .hero{display:grid;grid-template-columns:1fr 320px;gap:24px;margin-top:22px;align-items:center;}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+    .feature{padding:14px;border-radius:12px;background:var(--glass);text-align:center;animation:fadeUp 1s ease both;}
+    .feature:hover{background:rgba(29,185,84,0.1);transform:scale(1.05);} 
+    @keyframes fadeUp{from{transform:translateY(30px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+
+    .btn{background:var(--spotify-green);border:none;color:#072023;padding:10px 18px;border-radius:999px;font-weight:600;cursor:pointer;box-shadow:0 0 8px rgba(29,185,84,0.5);}
+    .btn:hover{background:#1ed760;transform:scale(1.05);}
+
+    section{margin-top:22px}
+    ul{margin:0;padding-left:18px}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .problems li{margin-bottom:8px}
+
+    footer{margin-top:28px;padding:14px;text-align:center;color:var(--muted);font-size:14px;opacity:0.8;}
+    footer:hover{opacity:1;color:var(--spotify-green)}
+
+    @media (max-width:880px){.hero{grid-template-columns:1fr;}.features{grid-template-columns:repeat(2,1fr)}.grid-2{grid-template-columns:1fr}}
+    @media (max-width:520px){.features{grid-template-columns:1fr}}
+
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.08);font-weight:600}
+    .muted{color:var(--muted)}
+    .tagline{font-size:13px;color:var(--muted)}
+    .founders{display:flex;gap:10px;align-items:center;justify-content:center}
+    .founder{background:rgba(255,255,255,0.04);padding:10px 12px;border-radius:10px;text-align:center;}
+    .founder:hover{background:rgba(29,185,84,0.1);}
+  </style>
+</head>
+<body class="fade-in">
+  <div class="container">
+    <header>
+      <div class="logo">SP</div>
+      <div>
+        <h1>Spotify — Animated Website</h1>
+        <p class="lead">Music streaming reinvented: features, issues & fixes, founders and more.</p>
+      </div>
+    </header>
+
+    <main>
+      <div class="hero">
+        <div class="card">
+          <h2>About Spotify</h2>
+          <p class="muted">Spotify is a global music and podcast streaming service offering millions of tracks across devices. It delivers personalization and discovery through advanced algorithms.</p>
+
+          <section>
+            <h3>Key Features</h3>
+            <div class="features">
+              <div class="feature"><strong>🎧 Huge Library</strong><div class="tagline">Millions of songs & podcasts.</div></div>
+              <div class="feature"><strong>💚 Personalized Playlists</strong><div class="tagline">Discover Weekly & Daily Mixes.</div></div>
+              <div class="feature"><strong>📱 Cross-Platform</strong><div class="tagline">Web, mobile, smart speakers.</div></div>
+              <div class="feature"><strong>📶 Offline Mode</strong><div class="tagline">Listen anywhere, anytime.</div></div>
+              <div class="feature"><strong>🤝 Social Sharing</strong><div class="tagline">Follow friends & share tracks.</div></div>
+              <div class="feature"><strong>🎙️ Podcasts & Originals</strong><div class="tagline">Exclusive artist shows.</div></div>
+            </div>
+          </section>
+
+          <section>
+            <h3>Quick Facts</h3>
+            <ul>
+              <li><span class="pill">Founded</span> — Stockholm, Sweden</li>
+              <li><span class="pill">Founders</span> — Daniel Ek & Martin Lorentzon</li>
+              <li><span class="pill">Launched</span> — October 2008</li>
+            </ul>
+          </section>
+        </div>
+
+        <aside>
+          <div class="card" style="text-align:center">
+            <h4>🎵 Preview Player</h4>
+            <div style="width:80%;height:6px;background:rgba(0,0,0,0.4);border-radius:6px;margin:12px auto;"></div>
+            <button class="btn">Open Spotify</button>
+            <p class="muted" style="font-size:12px">(Add link to Spotify App)</p>
+          </div>
+
+          <div style="height:14px"></div>
+
+          <div class="card">
+            <h4>Founders</h4>
+            <div class="founders">
+              <div class="founder"><strong>Daniel Ek</strong><div class="muted">CEO & Co‑founder</div></div>
+              <div class="founder"><strong>Martin Lorentzon</strong><div class="muted">Co‑founder</div></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <section class="card">
+        <h3>Problems & Solutions</h3>
+        <div class="grid-2">
+          <div>
+            <h4>Problem 1 — Poor Recommendations</h4>
+            <p class="muted">Auto playlists sometimes miss user taste.</p>
+            <strong>Solution:</strong>
+            <ul class="problems">
+              <li>Improve feedback system (like/dislike).</li>
+              <li>Weight recent listening more heavily.</li>
+            </ul>
+
+            <h4>Problem 2 — High Data Usage</h4>
+            <p class="muted">Streaming eats mobile data.</p>
+            <strong>Solution:</strong>
+            <ul class="problems">
+              <li>Enhance compression for low-bandwidth mode.</li>
+              <li>Promote offline downloads with size info.</li>
+            </ul>
+          </div>
+
+          <div>
+            <h4>Problem 3 — Visibility for New Artists</h4>
+            <p class="muted">Newcomers struggle for discovery.</p>
+            <strong>Solution:</strong>
+            <ul class="problems">
+              <li>Dedicated emerging-artist playlists.</li>
+              <li>Offer promo slots for rising creators.</li>
+            </ul>
+
+            <h4>Problem 4 — App Crashes</h4>
+            <p class="muted">Certain devices face instability.</p>
+            <strong>Solution:</strong>
+            <ul class="problems">
+              <li>Better crash reports & bug submission.</li>
+              <li>Lightweight fallback web player.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3>For Presentations</h3>
+        <ol>
+          <li>Copy features & solutions as bullet points.</li>
+          <li>Highlight animations to attract attention.</li>
+          <li>Use green shades (#1DB954) to stay on brand.</li>
+        </ol>
+      </section>
+
+    </main>
+
+    <footer>
+      Built by Sneha 💚 | Enjoy your animated Spotify website!
+    </footer>
+  </div>
+</body>
+</html>
